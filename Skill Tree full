@@ -3,17 +3,24 @@ Consume Skill 1 outputs to characterize permitted application behavior and const
 implemented, testable replacement executable where authorized. The goal is functional equivalence of
 documented behavior, not a claim that compilation can be reversed into original source. Preserve the original
 application and maintain a separate reconstruction workspace.
+
+
 Phase 0 | Validate the handoff
 Load inventory, architecture map, evidence and exclusions. Check inventory digest and source hashes for
 selected candidates. Confirm analysis rights, permitted access methods, asset licenses, target platform and
 desired features. If permission or keys are missing, mark affected items blocked rather than bypassing
 safeguards. Do not inspect secret-bearing data, credentials, private user IPs or personal records.
+
+
 Phase 1 | Format-aware inspection
 Identify executable and archive formats, compression, engine serialization, dependencies and available
 symbols. Use documented parsers, official SDKs, authorized source, and supported export interfaces.
 Decode or decompress permitted data; decrypt only when the user has supplied an authorized key and the
 operation is within scope. Treat inaccessible PAK, UASSET and other containers as opaque; log format,
 observed metadata and limitations. Do not circumvent DRM, anti-cheat, licensing or access controls.
+
+
+
 Phase 2 | Controlled behavioral experiments
 Do not blindly execute recovered scripts or binaries. First inspect their provenance, expected inputs,
 dependencies and potential side effects. Where execution is authorized, use a disposable sandbox or VM
@@ -21,6 +28,8 @@ with synthetic data, no credentials, no host write access, network disabled by d
 timeouts. Capture exit codes, sanitized stdout/stderr, relevant file changes and observable UI behavior.
 Restore baseline between experiments. Stop on unexpected network activity, destructive actions or sensitive
 data exposure.
+
+
 Phase 3 | Behavior specification
 Create test cases with identifiers, preconditions, inputs, observed outputs, error cases, side effects and
 evidence references. Map components to user-visible features, state transitions and interfaces. Repeat
@@ -28,12 +37,14 @@ important experiments to establish reproducibility. Distinguish measured behavio
 unknowns. Prioritize startup, core gameplay or business logic, accessibility, persistence, and failure
 handling.
 ENGINEERING WORKFLOW / SKILL 02 1
+
 Phase 4 | Independent implementation
 Write a new architecture using independently authored source and appropriately licensed dependencies or
 assets. Implement modules against the behavior specification, with explicit interfaces and test doubles for
 unavailable services. Use placeholders for inaccessible or unlicensed assets. Do not embed copied
 proprietary code, credentials or protected assets without authorization. Maintain a source-to-spec traceability
 matrix and document deliberate deviations.
+
 Phase 5 | Build and validate
 Select the appropriate toolchain and document versions, dependencies, target OS and reproducible build
 commands. Compile a new executable where tooling allows. Run unit, integration, smoke and regression
